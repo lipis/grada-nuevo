@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/geologica/full.css';
+import '../styles/site.css';
+import { home, texts } from '../text';
+---
+
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404, Grada Nuevo</title>
+  </head>
+  <body class="lost">
+    <main>
+      <h1>{texts.el.lost}</h1>
+      <p>
+        <a class="button" href={home('el')}>
+          {texts.el.home}
+        </a>
+      </p>
+      <p lang="en">
+        {texts.en.lost}
+        <a href={home('en')}>{texts.en.home}</a>
+      </p>
+    </main>
+    <footer>
+      <p>
+        {texts.el.made} <a href="https://lipis.dev">Lipis</a>
+      </p>
+    </footer>
+  </body>
+</html>

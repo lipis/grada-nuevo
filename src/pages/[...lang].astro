@@ -1,0 +1,209 @@
+---
+import '@fontsource-variable/geologica/full.css';
+import '../styles/site.css';
+import { company } from '../lib/company';
+import { oysters } from '../lib/oysters';
+import { euros, flags, home, langs, link, texts, type Lang } from '../text';
+
+export const getStaticPaths = () =>
+  langs.map((lang) => ({
+    params: { lang: lang === 'el' ? undefined : lang },
+    props: { lang },
+  }));
+
+const { lang } = Astro.props as { lang: Lang };
+const text = texts[lang];
+const address = (path: string) => new URL(path, Astro.site).href;
+const tel = `tel:${company.phone}`;
+const book = company.book + lang;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{text.title}</title>
+    <meta name="description" content={text.description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#060708" />
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={address(home(lang))} />
+    {langs.map((other) => (
+      <link rel="alternate" hreflang={other} href={address(home(other))} />
+    ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:url" content={address(home(lang))} />
+    <meta property="og:image" content={address(link('share.jpg'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <div class="story">
+        <div class="stage">
+          <canvas aria-hidden="true"></canvas>
+          <header>
+            <nav aria-label={text.menu}>
+              {langs.map((other) => (
+                <a
+                  href={home(other)}
+                  lang={other}
+                  hreflang={other}
+                  aria-label={texts[other].name}
+                  aria-current={other === lang ? 'page' : undefined}
+                >
+                  <img src={flags[other].src} alt="" width="4" height="3" />
+                  <span>{other.toUpperCase()}</span>
+                </a>
+              ))}
+            </nav>
+            <p class="badge" hidden></p>
+          </header>
+
+          <div class="caption hero on">
+            <h1>
+              Grada <span>Nuevo</span>
+            </h1>
+            <p>{text.intro}</p>
+            <a class="button" href={book}>
+              {text.book}
+            </a>
+            <p class="small">{text.scroll}</p>
+          </div>
+
+          {oysters.map((oyster, i) => (
+            <section class="caption">
+              <h2>{oyster.name}</h2>
+              <p class="place">{text.oysters[i].place}</p>
+              <p>{text.oysters[i].text}</p>
+              <div class="order">
+                <p class="price">
+                  {euros(lang, oyster.price)} <span>{text.each}</span>
+                </p>
+                <div class="stepper" role="group" aria-label={oyster.name}>
+                  <button type="button" aria-label={text.less}>
+                    <svg viewBox="0 0 16 16">
+                      <path d="M3 8h10" />
+                    </svg>
+                  </button>
+                  <output>0</output>
+                  <button type="button" aria-label={text.more}>
+                    <svg viewBox="0 0 16 16">
+                      <path d="M3 8h10M8 3v10" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+          ))}
+
+          <section
+            class="caption end"
+            data-none={text.none}
+            data-one={text.one}
+            data-many={text.many}
+          >
+            <h2>{text.plate}</h2>
+            <p class="sum" aria-live="polite"></p>
+            <p class="list"></p>
+            <div class="buttons">
+              <a class="button" href={book}>
+                {text.book}
+              </a>
+              <button class="button quiet all" type="button">
+                {text.all}
+              </button>
+              <button class="button quiet clear" type="button">
+                {text.clear}
+              </button>
+            </div>
+            <p class="small">{text.say}</p>
+          </section>
+        </div>
+      </div>
+
+      <p class="about">{text.about}</p>
+
+      <section class="kitchen">
+        <h2>{text.kitchen}</h2>
+        <ul>
+          {text.dishes.map(([name, more, price]) => (
+            <li>
+              <h3>{name}</h3>
+              <p>{more}</p>
+              <p class="price">{euros(lang, price)}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="after">
+          <a href={company.menu}>{text.full}</a>
+          <span>{text.prices}</span>
+        </p>
+      </section>
+
+      <dl class="praise">
+        {text.praise.map(([name, about]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{about}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section class="contact">
+        <h2>{text.contact}</h2>
+        <p class="where">{text.where}</p>
+        <div class="buttons">
+          <a class="button" href={book}>
+            {text.book}
+          </a>
+          <a class="button quiet" href={tel}>
+            {company.phoneText}
+          </a>
+          <a class="button quiet" href={company.map}>
+            {text.map}
+          </a>
+        </div>
+        <div class="details">
+          <p>
+            {text.hours}
+            <strong>{company.kitchen}</strong>
+          </p>
+          <p>
+            {text.contact}
+            <br />
+            {company.postcode} {text.city}
+          </p>
+          <p>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            <br />
+            <a href={link('grada-nuevo.vcf')} download>
+              {text.save}
+            </a>
+          </p>
+          <p>
+            <a href={company.instagram}>Instagram</a>
+            <br />
+            <a href={company.facebook}>Facebook</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        {text.made} <a href="https://lipis.dev">Lipis</a>
+      </p>
+      <p>
+        {text.draft} <a href={company.site}>gradanuevo.gr</a>
+      </p>
+    </footer>
+    <script>
+      import '../scripts/story';
+    </script>
+  </body>
+</html>
