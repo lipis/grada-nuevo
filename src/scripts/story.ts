@@ -105,6 +105,26 @@ cover.addEventListener('click', () => {
   surprise.querySelector<HTMLElement>('.dish')!.focus({ preventScroll: true });
 });
 
+// The bubbles rise only while they are on the screen
+const video = document.querySelector<HTMLVideoElement>('.glass video')!;
+const play = document.querySelector<HTMLButtonElement>('.play')!;
+let stopped = calm.matches;
+const bubble = (visible: boolean) => {
+  if (visible && !stopped) video.play().catch(() => {});
+  else video.pause();
+};
+for (const name of ['play', 'pause'])
+  video.addEventListener(name, () =>
+    play.setAttribute('aria-pressed', String(!video.paused)),
+  );
+play.addEventListener('click', () => {
+  stopped = !video.paused;
+  bubble(true);
+});
+new IntersectionObserver(([entry]) => bubble(entry.isIntersecting), {
+  threshold: 0.2,
+}).observe(video);
+
 if (plate) start(plate);
 count();
 

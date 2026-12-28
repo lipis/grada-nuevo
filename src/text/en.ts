@@ -58,6 +58,12 @@ export const en: Text = {
     more: 'with porcini, tomato, rosemary and truffle',
     photo: 'Three langoustines on linguine, with truffle and chives',
   },
+  glass: {
+    title: 'And something with bubbles',
+    text: 'The wine list is a long one, and there is champagne on it.',
+    video: 'Bubbles rising in a glass',
+    play: 'Play the video',
+  },
   about:
     'Eleni Tsibouki-Riga and Pelagia Savvaidou run the kitchen and Apostolos Rigas the dining room. In the middle is a counter with the fish of the day, from the Toroneos Gulf in Halkidiki.',
   kitchen: 'And after the oysters',

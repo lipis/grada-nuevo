@@ -386,7 +386,8 @@ nav {
 
 /* After the story */
 
-.surprise {
+.surprise,
+.glass {
   overflow-x: clip;
   display: grid;
   gap: 2rem clamp(2rem, 6vw, 6rem);
@@ -402,7 +403,7 @@ nav {
     transition: opacity 0.5s 0.35s;
   }
 
-  & .dish p {
+  & h2 ~ p {
     margin-top: 0.8rem;
   }
 
@@ -433,9 +434,43 @@ nav {
     clip-path: var(--shape);
   }
 
-  & img {
+  & :is(img, video) {
     object-fit: cover;
     object-position: 50% 44%;
+  }
+}
+
+/* The whole video is the button */
+.play {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 0 6%;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+
+  & svg {
+    width: 2.6rem;
+    padding: 0.75rem;
+    border-radius: 50%;
+    background: #060708a6;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:focus-visible svg {
+    outline: 2px solid var(--glow);
+    outline-offset: 3px;
+  }
+
+  &[aria-pressed='true'] .off,
+  &[aria-pressed='false'] .on {
+    display: none;
   }
 }
 
@@ -490,6 +525,14 @@ nav {
 @media (min-width: 60rem) {
   .surprise {
     grid-template-columns: 1.35fr 1fr;
+  }
+
+  .glass {
+    grid-template-columns: 1fr 1.35fr;
+
+    & .hexagon {
+      order: 1;
+    }
   }
 
   .hexagon {

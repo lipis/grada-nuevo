@@ -148,6 +148,37 @@ const book = company.book + lang;
         </div>
       </section>
 
+      <section class="glass">
+        <div class="hexagon">
+          <video
+            src={link('bubbles.mp4')}
+            poster={link('bubbles.jpg')}
+            width="720"
+            height="624"
+            aria-label={text.glass.video}
+            muted
+            loop
+            playsinline
+            preload="none"
+          ></video>
+          <button
+            class="play"
+            type="button"
+            aria-label={text.glass.play}
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path class="on" d="M5 3v10M11 3v10" />
+              <path class="off" d="M5 3l8 5-8 5z" />
+            </svg>
+          </button>
+        </div>
+        <div>
+          <h2>{text.glass.title}</h2>
+          <p>{text.glass.text}</p>
+        </div>
+      </section>
+
       <p class="about">{text.about}</p>
 
       <section class="kitchen">
