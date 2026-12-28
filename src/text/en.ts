@@ -74,6 +74,7 @@ export const en: Text = {
       26,
     ],
     ['Fish soup', 'with rockfish and dentex cheeks', 16],
+    ['Slow-cooked octopus', 'with eggplant purée and caramelized onion', 25],
     ['Red mullet fillets', 'in a herb crust, with bouillabaisse broth', 28],
     ['Grouper bourdeto', 'with shrimp, mussels and thyme', 39],
     [
@@ -81,8 +82,13 @@ export const en: Text = {
       'and caviar aged for eight months',
       45,
     ],
-    ['Galaktoboureko', 'with mascarpone, dates and rose ice cream', 15],
   ],
+  sweet: {
+    name: 'Galaktoboureko to finish',
+    more: 'a custard pastry with mascarpone, dates and rose ice cream',
+    photo:
+      'A rolled pastry under icing sugar and a scoop of ice cream on a black plate',
+  },
   prices: 'Prices from the menu of December 2026.',
   full: 'The full menu',
   praise: [
