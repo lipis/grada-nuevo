@@ -94,6 +94,17 @@ clear.addEventListener('click', () => {
   all.focus({ preventScroll: true });
 });
 
+// The plate under the sign
+const surprise = document.querySelector<HTMLElement>('.surprise')!;
+const cover = surprise.querySelector<HTMLButtonElement>('.cover')!;
+cover.hidden = false;
+surprise.classList.add('closed');
+cover.addEventListener('click', () => {
+  surprise.classList.remove('closed');
+  cover.disabled = true;
+  surprise.querySelector<HTMLElement>('.dish')!.focus({ preventScroll: true });
+});
+
 if (plate) start(plate);
 count();
 

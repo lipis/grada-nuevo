@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/geologica/full.css';
 import '../styles/site.css';
+import { Image } from 'astro:assets';
+import langoustines from '../images/langoustines.jpg';
 import { company } from '../lib/company';
 import { oysters } from '../lib/oysters';
 import { euros, flags, home, langs, link, texts, type Lang } from '../text';
@@ -125,6 +127,26 @@ const book = company.book + lang;
           </section>
         </div>
       </div>
+
+      <section class="surprise">
+        <div class="hexagon">
+          <Image
+            src={langoustines}
+            alt={text.surprise.photo}
+            widths={[500, 900, 1400]}
+            sizes="(min-width: 60rem) 55vw, 95vw"
+          />
+          <button class="cover" type="button" hidden>
+            <strong>{text.surprise.title}</strong>
+            <span>{text.surprise.open}</span>
+          </button>
+        </div>
+        <div class="dish" tabindex="-1">
+          <h2>{text.surprise.name}</h2>
+          <p>{text.surprise.more}</p>
+          <p class="price">{euros(lang, 38)}</p>
+        </div>
+      </section>
 
       <p class="about">{text.about}</p>
 

@@ -386,6 +386,124 @@ nav {
 
 /* After the story */
 
+.surprise {
+  overflow-x: clip;
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding: clamp(4rem, 10vw, 8rem) var(--edge) 0;
+
+  & h2 {
+    font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+  }
+
+  & .dish {
+    outline: none;
+    transition: opacity 0.5s 0.35s;
+  }
+
+  & .dish p {
+    margin-top: 0.8rem;
+  }
+
+  & .price {
+    font-size: 1.35rem;
+  }
+
+  &.closed .dish {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* The same shape and light as the sign */
+.hexagon {
+  --shape: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  position: relative;
+  aspect-ratio: 2 / 1.732;
+  margin-inline: calc(var(--edge) * -0.6);
+  perspective: 80rem;
+  filter: drop-shadow(0 0 1.6rem #1f8fff8c);
+
+  & > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: var(--shape);
+  }
+
+  & img {
+    object-fit: cover;
+    object-position: 50% 44%;
+  }
+}
+
+.cover {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  border: 0;
+  background: linear-gradient(160deg, #191c20, #0a0b0d 60%);
+  color: var(--ice);
+  font: inherit;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  transition:
+    transform 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.3s 0.5s,
+    visibility 0s 0.9s;
+
+  & strong {
+    font-size: clamp(2.2rem, 7.5vw, 5rem);
+    font-variation-settings:
+      'slnt' -12,
+      'CRSV' 1;
+    font-weight: 350;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 1.4rem #4db8ffb3;
+  }
+
+  & span {
+    color: var(--dim);
+  }
+
+  &:hover strong {
+    color: #fff;
+  }
+
+  &:focus-visible strong {
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.2em;
+  }
+
+  .surprise:not(.closed) & {
+    visibility: hidden;
+    opacity: 0;
+    transform: rotateX(100deg);
+  }
+}
+
+@media (min-width: 60rem) {
+  .surprise {
+    grid-template-columns: 1.35fr 1fr;
+  }
+
+  .hexagon {
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .surprise .dish {
+    transition: none;
+  }
+}
+
 .about {
   max-width: 62rem;
   padding: clamp(5rem, 13vw, 10rem) var(--edge);

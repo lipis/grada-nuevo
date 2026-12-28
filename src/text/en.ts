@@ -51,6 +51,13 @@ export const en: Text = {
   clear: 'Start again',
   say: 'Your plate is not sent anywhere. Show it when you come, or say it on the phone.',
   call: 'Call',
+  surprise: {
+    title: 'Surprise plate',
+    open: 'Tap to open it',
+    name: 'Linguine with langoustines',
+    more: 'with porcini, tomato, rosemary and truffle',
+    photo: 'Three langoustines on linguine, with truffle and chives',
+  },
   about:
     'Eleni Tsibouki-Riga and Pelagia Savvaidou run the kitchen and Apostolos Rigas the dining room. In the middle is a counter with the fish of the day, from the Toroneos Gulf in Halkidiki.',
   kitchen: 'And after the oysters',
